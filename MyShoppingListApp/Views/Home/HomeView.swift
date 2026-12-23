@@ -276,7 +276,7 @@ struct HomeView: View {
                     Button {
                         activeSheet = .folder
                     } label: {
-                        Image(systemName: "plus")
+                        Image(systemName: "folder.badge.plus")
                             .accessibilityIdentifier("addFolderButton")
                     }
                 }
@@ -508,16 +508,13 @@ struct FolderDetailView: View {
     private var addMenu: some View {
         if route.canAddFolder && route.canHoldItems {
             // 2階層目：フォルダもアイテムも追加できる
-            Menu {
-                Button("フォルダを追加", systemImage: "folder.badge.plus") { activeSheet = .folder }
-                Button("購入アイテムを追加", systemImage: "plus") { activeSheet = .item }
-            } label: {
-                Image(systemName: "plus")
-            }
-            .accessibilityIdentifier("addMenuButton")
+            Button("フォルダを追加", systemImage: "folder.badge.plus") { activeSheet = .folder }
+                .accessibilityIdentifier("addFolderButton")
+            Button("購入アイテムを追加", systemImage: "plus") { activeSheet = .item }
+                .accessibilityIdentifier("addItemButton")
         } else if route.canAddFolder {
             // 1階層目：フォルダだけ
-            Button { activeSheet = .folder } label: { Image(systemName: "plus") }
+            Button { activeSheet = .folder } label: { Image(systemName: "folder.badge.plus") }
         } else {
             // 3階層目：アイテムだけ
             Button { activeSheet = .item } label: { Image(systemName: "plus") }

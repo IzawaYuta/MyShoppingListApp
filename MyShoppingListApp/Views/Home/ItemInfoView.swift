@@ -100,6 +100,9 @@ struct ItemInfoView: View {
             }
         }
         .toastHost(toast)
+        .onDisappear {
+            continuousAdd = false
+        }
     }
     
 //    // MARK: Folder row
